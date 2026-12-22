@@ -1,10 +1,51 @@
-# Nepal Development Intelligence Platform (NDIP)
+# Nepal Wealth Mapping using CNN
 
-Remittance-aware, ward/district-level **relative asset-wealth** mapping for Nepal
-(DHS 2022 HV271 proxy, not an official poverty rate).
+Estimates **relative household wealth** in Nepal from satellite images, using transfer learning with a CNN (ResNet-18).
+The target is the DHS 2022 wealth index (HV271). It is not an official poverty rate.
 
-The pipeline summarises Earth Engine layers over buffers around each DHS cluster.
-It does not export image tiles, so the full pipeline runs in hours, not days.
+## How it works
+
+1. **Stage 1, nightlights:** ResNet-18 with ImageNet weights learns to predict night-time brightness from 29,459
+   Sentinel-2 tiles that cover Nepal. All layers are trained.
+2. **Stage 2, wealth:** the Stage 1 network is fine-tuned to predict the mean wealth of 476 DHS survey clusters. The
+   backbone is frozen for 50 epochs, then all layers train for 20 epochs. Elevation, migration rate and road distance are
+   added as extra features.
+
+## Results
+
+Stage 1 reaches R² 0.794 on 4,802 validation tiles (nightlights, not wealth).
+
+Stage 2 uses 5-fold cross-validation, with each district kept in one fold. Every score is for districts that were not used
+in Stage 2 training of that model.
+
+| Model | R² | RMSE | Pearson r |
+|---|---|---|---|
+| B1: linear regression on nightlights | 0.512 | 0.584 | 0.724 |
+| B2: CNN from random weights | 0.576 | 0.545 | 0.769 |
+| B3: Stage 1 CNN, images only | 0.745 | 0.422 | 0.864 |
+| **M: B3 with the extra features** | **0.761** | **0.409** | **0.874** |
+
+![Predicted against surveyed wealth for the four models](outputs/stage2/fig_scatter.png)
+
+- **Transfer learning helps:** B3 beats B2 by 0.169 R² (95% interval +0.077 to +0.321).
+- **The extra features have no proven gain:** M beats B3 by 0.016 R² (95% interval -0.008 to +0.046).
+
+**Limits:** rural clusters are harder (R² 0.547, against 0.775 in urban clusters). The poorest places are predicted too rich
+and the richest too poor. DHS shifts survey positions by up to 2 km (urban) or 5 km (rural, 1% up to 10 km), so some tiles do
+not show the surveyed place. A ward-level map is not made yet.
+
+## Where to look
+
+| File | Content |
+|---|---|
+| `Nepal_Wealth_Mapping.ipynb` | All training code and results in one notebook |
+| `src/train_stage1.py`, `src/train_stage2.py` | Training scripts of the two stages |
+| `src/train_all.py` | Runs the training from start to finish |
+| `docs/` | Documentation and explanations (PDF) |
+| `outputs/` | Scores, reports and figures |
+
+**No datasets or trained models are in this repository.** DHS does not allow its data to be shared. To run the code, get the
+data yourself as described below.
 
 ## Setup (once)
 
@@ -30,6 +71,27 @@ Then open `src/config.py` and set `GEE_PROJECT`.
 | `wards/wards.shp` (optional) | official ward boundaries | set `WARD_NAME_FIELD` in s08 |
 
 DHS files are licensed to your account. Never commit or share them (`.gitignore` blocks them).
+
+## Train the CNN (from the project folder)
+
+This repository includes the result reports, and `train_all.py` skips a stage that already has one. To train again, first
+rename `outputs/stage1` and `outputs/stage2`.
+
+```
+.venv\Scripts\python.exe src\download_tiles.py grid
+.venv\Scripts\python.exe src\check_tiles.py
+.venv\Scripts\python.exe src\train_all.py
+```
+
+`train_all.py` trains Stage 1, downloads the cluster tiles, builds the DHS table and trains Stage 2. It took about 3 hours on
+an RTX 3050 Laptop GPU (4 GB). If it stops, run it again: it continues from the last saved point.
+The notebook needs the tiles and the trained models, so run it after this.
+
+# Older method: tables instead of images
+
+The scripts `s00` to `s09` are a separate method. They summarise Earth Engine layers around each DHS cluster and use ridge
+regression and gradient boosting, not a CNN. Their model names (B1, B2, ...) do not mean the same as those above.
+The CNN also uses `s01`, `s03`, `s04`, `s05` and parts of `s06`.
 
 ## Run order (from inside `src/`)
 
