@@ -1,0 +1,21 @@
+name: ndip
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn>=1.6      # GroupKFold(shuffle=True) needs 1.6+
+  - geopandas
+  - pyogrio
+  - folium
+  - rasterio
+  - matplotlib
+  - seaborn
+  - shap
+  - pytorch
+  - torchvision
+  - pip
+  - pip:
+      - earthengine-api

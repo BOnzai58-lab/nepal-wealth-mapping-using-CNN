@@ -1,0 +1,13 @@
+{
+  "best_epoch": 7,
+  "epochs_run": 12,
+  "train_tiles": 24657,
+  "val_tiles": 4802,
+  "val_lit_tiles": 164,
+  "model_loss": 0.004818375067862065,
+  "model_r2": 0.7938492264341094,
+  "model_pearson": 0.9037163674653049,
+  "model_rmse_lit": 0.2829978296557553,
+  "baseline_mse": 0.024072260426822586,
+  "baseline_rmse_lit": 0.7085918956160742
+}

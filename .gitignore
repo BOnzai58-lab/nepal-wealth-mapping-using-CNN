@@ -1,0 +1,24 @@
+# restricted / large data — never commit
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+*.DTA
+*.dta
+data/*.*
+outputs/**/*.pkl
+outputs/**/*.csv
+!outputs/**/history.csv
+!outputs/**/metrics.csv
+outputs/**/folds_done.json
+outputs/**/*.geojson
+outputs/**/*.pt
+outputs/**/*.log
+outputs/dry_run_stage1/
+# local tool files
+graphify-out/
+.claude/
+CLAUDE.md
+.env
+__pycache__/
+.venv/
+.ipynb_checkpoints/
