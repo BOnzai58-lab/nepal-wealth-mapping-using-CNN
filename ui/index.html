@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal development map</title>
+<meta name="description" content="Household wealth, night lights, elevation, roads and migration for every municipality in Nepal.">
+<meta name="theme-color" content="#0b2559">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%230b2559'/><path d='M4 4h4v4H4zM10 4h4v4h-4zM4 10h4v4H4zM16 10h4v4h-4zM10 16h4v4h-4zM16 16h4v4h-4z' fill='%237f9bd3'/><path d='M10 10h4v4h-4z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@500..700&family=Mukta:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header>
+  <a class="brand" href="#view=map">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6v6H2zM9 2h6v6H9zM2 9h6v6H2zM16 9h6v6h-6zM9 16h6v6H9zM16 16h6v6h-6z" fill="#7f9bd3"/><path d="M9 9h6v6H9z" fill="#fff"/></svg>
+    <span data-t="brand"></span></a>
+  <nav id="nav" data-label="nav"></nav>
+  <form id="search" role="search">
+    <label class="sr" for="q" data-t="search"></label>
+    <input id="q" list="places" autocomplete="off" data-hold="search">
+    <datalist id="places"></datalist>
+  </form>
+  <button id="lang" type="button"></button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="map" class="view">
+    <div class="field">
+      <div id="tabs" role="group" data-label="measure"></div>
+      <div class="stage">
+        <svg id="svg" tabindex="0" role="group" aria-describedby="maphelp"><g id="munis"></g><g id="districts"></g><g id="lines"></g><g id="pick"></g><g id="names"></g></svg>
+        <p id="maphelp" class="sr" data-t="maphelp"></p>
+        <div id="levels" role="group" data-label="level"></div>
+        <div id="zoom" role="group" data-label="zoom"></div>
+        <div id="about"></div>
+        <div id="legend"></div>
+        <div id="tip" hidden></div>
+      </div>
+      <figure id="slope"><figcaption></figcaption><svg role="img"></svg></figure>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </section>
+  <section id="places-view" class="view page" hidden></section>
+  <section id="compare" class="view page" hidden></section>
+  <section id="method" class="view" hidden></section>
+</main>
+<noscript>This map needs JavaScript.</noscript>
+<script src="data.js" onerror="document.getElementById('main').textContent='The file ui/data.js is missing. Create it with: python src/build_ui_data.py'"></script>
+<script src="connect.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

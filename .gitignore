@@ -14,6 +14,9 @@ outputs/**/*.geojson
 outputs/**/*.pt
 outputs/**/*.log
 outputs/dry_run_stage1/
+# data and pictures of the web interface: made by src/build_ui_data.py
+ui/data.js
+ui/img/
 # local tool files
 graphify-out/
 .claude/

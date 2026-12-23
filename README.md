@@ -41,6 +41,8 @@ not show the surveyed place. A ward-level map is not made yet.
 | `Nepal_Wealth_Mapping.ipynb` | All training code and results in one notebook |
 | `src/train_stage1.py`, `src/train_stage2.py` | Training scripts of the two stages |
 | `src/train_all.py` | Runs the training from start to finish |
+| `ui/index.html` | Web interface, English and Nepali. Open it in a browser. Its wealth values are samples until a model is connected: see `ui/README.md` |
+| `src/build_ui_data.py` | Makes `ui/data.js` and `ui/img/`, which the interface needs, from the downloaded map tiles, borders, night lights, roads and census |
 | `docs/` | Documentation and explanations (PDF) |
 | `outputs/` | Scores, reports and figures |
 
