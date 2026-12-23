@@ -14,7 +14,7 @@ def layers(year: int):
 
     viirs = (ee.ImageCollection("NOAA/VIIRS/DNB/ANNUAL_V22").filterDate(start, end)
              .first().select(["average", "cf_cvg"], ["ntl", "ntl_cloudfree_obs"]))
-    viirs = viirs.addBands(viirs.select("ntl").max(0).log1p().rename("ntl_log"))
+    viirs = viirs.addBands(viirs.select("ntl").max(0).add(1).log().rename("ntl_log"))
 
     dem = ee.Image("USGS/SRTMGL1_003").select("elevation")
     terrain = dem.rename("elev").addBands(ee.Terrain.slope(dem).rename("slope"))

@@ -67,7 +67,7 @@ def main():
         say("Stage 1 is already training in another window. Waiting for it to finish.")
         while stage1_running():
             time.sleep(30)
-    if (C.OUT / "stage1" / "report.md").exists():
+    if all((C.OUT / "stage1" / f).exists() for f in ("best.pt", "report.md")):
         say("Stage 1: already finished")
     else:
         step("Stage 1", "run_stage1.py")
@@ -77,7 +77,7 @@ def main():
         say("STOPPED before Stage 2. These DHS files are missing:\n  " + "\n  ".join(missing)
             + "\nPut them there and run this script again.")
         return
-    if (C.OUT / "stage2" / "report.md").exists():
+    if all((C.OUT / "stage2" / f).exists() for f in ("final.pt", "report.md")):
         say("Stage 2: already finished. Rename outputs/stage2 to train it again.")
         return
     step("Cluster tiles", "download_tiles.py", "clusters")
